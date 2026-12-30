@@ -8,7 +8,8 @@
 
 <p align="center">
   <a href="CATALOG.md"><strong>Browse the catalog</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/anshin000/gatebykey-providers/issues/new?template=provider.yml">Request a provider</a> &nbsp; · &nbsp;
+  <a href="https://github.com/anshin000/gatebykey-providers/issues/new?template=llm.yml"><strong>Suggest any LLM</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/anshin000/gatebykey-providers/issues/new?template=provider.yml">Request a payment provider</a> &nbsp; · &nbsp;
   <a href="CONTRIBUTING.md">Contribute</a> &nbsp; · &nbsp;
   <a href="https://github.com/anshin000/gatebykey-vds"><strong>Run GateByKey VDS →</strong></a>
 </p>
@@ -22,6 +23,8 @@
 </p>
 
 **GateByKey Providers** describes where an API request goes and which protocol it uses. **[GateByKey VDS](https://github.com/anshin000/gatebykey-vds)** runs on your server, checks each signed request against your rules and uses the matching provider key.
+
+**Which model should we support next?** [Suggest a model or provider](https://github.com/anshin000/gatebykey-providers/issues/new?template=llm.yml) by typing its name in the issue title. If someone has already [requested it](https://github.com/anshin000/gatebykey-providers/issues?q=is%3Aissue%20is%3Aopen%20label%3Allm), add a 👍 to their issue. No API docs or account with the provider required.
 
 ## Choose a provider
 
@@ -70,6 +73,8 @@ python3 -B -m unittest discover -s tests -v
 Look for `Catalog OK` followed by the SHA-256 digest and a final `OK` from the tests. The builder checks the records using rules from [the schema](schema.json) and [catalog.py](catalog.py), then compares the generated files with the committed copies.
 
 ## Add a compatible chat service
+
+**See a complete example** · [Mistral AI pull request](https://github.com/anshin000/gatebykey-providers/pull/4) · [Files changed](https://github.com/anshin000/gatebykey-providers/pull/4/files) · [Open LLM requests](https://github.com/anshin000/gatebykey-providers/issues?q=is%3Aissue%20is%3Aopen%20label%3Allm)
 
 Start with [DeepSeek](llm/deepseek/provider.json) or this example. Save a new record under `llm/<id>/provider.json`. Use a unique ID and verify the host and path against the provider’s official documentation.
 

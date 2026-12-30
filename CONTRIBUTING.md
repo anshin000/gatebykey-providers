@@ -2,6 +2,10 @@
 
 Use synthetic examples. Never attach credentials, raw logs, live orders, screenshots of dashboards or production traffic.
 
+## Suggest any model or provider
+
+[Open an LLM request](https://github.com/anshin000/gatebykey-providers/issues/new?template=llm.yml) and put the name in the issue title. A specific model, a provider or both are welcome. All other details are optional. If you see a match in [open requests](https://github.com/anshin000/gatebykey-providers/issues?q=is%3Aissue%20is%3Aopen%20label%3Allm), add a 👍 or a comment about your use case.
+
 ## Where to contribute
 
 - **This repository** covers JSON provider records, the schema, the offline builder and catalog documentation. [Pick a first issue](https://github.com/anshin000/gatebykey-providers/labels/good%20first%20issue) or [browse requests for help](https://github.com/anshin000/gatebykey-providers/labels/help%20wanted). Check the assignee and comments before starting.
@@ -9,11 +13,15 @@ Use synthetic examples. Never attach credentials, raw logs, live orders, screens
 
 ## Compatible text chat
 
+The [Mistral AI example PR](https://github.com/anshin000/gatebykey-providers/pull/4) walks through the API checks. [Compare the changed files](https://github.com/anshin000/gatebykey-providers/pull/4/files) to see the JSON, tests and generated outputs together. Start your own branch from the latest `main`.
+
+A provider record describes an endpoint. If your model uses a host already in the catalog, check the account’s model permissions first. For a different path, authentication scheme or response format, [propose the protocol change](https://github.com/anshin000/gatebykey-providers/issues/new?template=provider.yml) before writing a record.
+
 1. Check the provider’s official documentation for the exact hostname, endpoint and authentication. Link it in the pull request. Confirm that the provider accepts the basic messages, model and token limit fields and returns an assistant message with token counts.
 2. Add exactly one `llm/<id>/provider.json`. Use a unique lowercase ID, unique public DNS hostname and initial status `experimental`. Start from the [sample](README.md#add-a-compatible-chat-service).
 3. Review [schema.json](schema.json) and the additional semantic checks in [catalog.py](catalog.py). A new service may use only `/chat/completions` or `/v1/chat/completions`.
 4. Add an offline test with a synthetic success and a rejection. Include the expected destination and whether a provider call is allowed. No direct SDK or package dependencies.
-5. Update [VERSION](VERSION), then run the checks below. Include generated files in the same change.
+5. Update [VERSION](VERSION), then run the checks below. Include generated files in the same change. If another provider lands first, update your branch from `main`, choose the next catalog version and rebuild.
 
 ```sh
 python -IB catalog.py --build

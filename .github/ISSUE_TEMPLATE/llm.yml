@@ -1,0 +1,19 @@
+name: Suggest any LLM or provider
+description: Type a model or provider name in the title. No technical details required.
+labels: ["llm", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Put the model or provider name in the issue title.** You can suggest any model, even if its provider is missing from the catalog.
+        Already on the [request list](https://github.com/anshin000/gatebykey-providers/issues?q=is%3Aissue%20is%3Aopen%20label%3Allm)? Add a 👍 to the existing issue to vote for it.
+
+        This issue is public. Keep keys, private URLs, prompts and logs out of it.
+  - type: textarea
+    id: context
+    attributes:
+      label: What would you like to use it for?
+      description: Optional. A short use case or a link to public API docs can help us check compatibility.
+      placeholder: I’d like to use this model for text chat on my own VDS.
+    validations:
+      required: false

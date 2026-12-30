@@ -1,11 +1,12 @@
-name: Request a provider
-description: Propose a chat or payment integration using public documentation
+name: Propose a technical integration
+description: Share API details for a payment provider, chat endpoint or new protocol
 title: "[Provider] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
+        Just want to name a model or provider? [Suggest any LLM](https://github.com/anshin000/gatebykey-providers/issues/new?template=llm.yml).
         Check the [catalog](https://github.com/anshin000/gatebykey-providers/blob/main/CATALOG.md) and [existing requests](https://github.com/anshin000/gatebykey-providers/issues) first. For an installer or connector bug, use [GateByKey VDS](https://github.com/anshin000/gatebykey-vds/issues/new?template=bug_report.md).
         Use only public documentation and synthetic examples. Never submit API keys, live orders or logs.
   - type: input
