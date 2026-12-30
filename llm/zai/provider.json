@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "zai",
+  "name": "Z.ai",
+  "version": "1.0.0",
+  "status": "maintained",
+  "protocol": "chat-v1",
+  "host": "api.z.ai",
+  "path": "/api/coding/paas/v4/chat/completions"
+}

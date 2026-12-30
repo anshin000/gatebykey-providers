@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "onecapital",
+  "name": "OneCapital",
+  "version": "1.0.0",
+  "status": "maintained",
+  "protocol": "onecapital-order-v1",
+  "host": "api.1capital.capital",
+  "path": "/v1/orders"
+}

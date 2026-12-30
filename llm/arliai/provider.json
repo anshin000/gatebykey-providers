@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "arliai",
+  "name": "ArliAI",
+  "version": "1.0.0",
+  "status": "experimental",
+  "protocol": "chat-v1",
+  "host": "api.arliai.com",
+  "path": "/v1/chat/completions"
+}

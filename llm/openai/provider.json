@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "openai",
+  "name": "OpenAI",
+  "version": "1.0.0",
+  "status": "maintained",
+  "protocol": "chat-v1",
+  "host": "api.openai.com",
+  "path": "/v1/chat/completions"
+}

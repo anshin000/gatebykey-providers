@@ -1,0 +1,10 @@
+id: gatebykey-providers
+name: GateByKey Providers
+type: data-catalog
+owner: studio
+status: preview
+stack: [json, python]
+uses:
+  llm: api-gate
+  payments: payment-gate
+decisions: [docs/architecture.md]

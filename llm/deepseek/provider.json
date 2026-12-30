@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "version": "1.0.0",
+  "status": "experimental",
+  "protocol": "chat-v1",
+  "host": "api.deepseek.com",
+  "path": "/chat/completions"
+}

@@ -1,0 +1,29 @@
+# Contributing
+
+Use synthetic examples. Never attach credentials, raw logs, live orders, screenshots of dashboards or production traffic.
+
+## Compatible text chat
+
+1. Check the provider’s official documentation for the exact hostname, endpoint and authentication. Link it in the pull request. Confirm that the provider accepts the basic messages, model and token limit fields and returns an assistant message with token counts.
+2. Add exactly one `llm/<id>/provider.json`. Use a unique lowercase ID, unique public DNS hostname and initial status `experimental`. Start from the [sample](README.md#add-a-compatible-chat-service).
+3. Review [schema.json](schema.json) and the additional semantic checks in [catalog.py](catalog.py). A new service may use only `/chat/completions` or `/v1/chat/completions`.
+4. Add an offline test with a synthetic success and a rejection. Include the expected destination and whether a provider call is allowed. No direct SDK or package dependencies.
+5. Update [VERSION](VERSION), then run the checks below. Include generated files in the same change.
+
+```sh
+python -IB catalog.py --build
+python -IB catalog.py
+python -B -m unittest discover -s tests -v
+git diff --check
+```
+
+## Payment and new protocol proposals
+
+Use the [provider request form](.github/ISSUE_TEMPLATE/provider.yml). Describe amounts in minor units, currencies, retries, callbacks, idempotency, confirmation and failure recovery. A new gateway-only record requires a corresponding reviewed protocol and destination policy. A new VDS operation additionally needs local order validation and response filtering. Never add a user-controlled signing template or runnable handler here.
+
+## Review and release
+
+- A provider version tracks that record. A catalog version tracks the entire release. Use semantic versions and increment a record version when its meaning changes.
+- Keep existing IDs and endpoints stable. Use a new ID and a new owner-approved grant for a new destination. A change to a built-in endpoint also requires a reviewed connector change.
+- Maintainers check names, domains, provenance and synthetic request captures. Status changes require review. `maintained` denotes a project-maintained profile, `community` a contributor-maintained entry and `experimental` an early integration. None proves successful live payments.
+- Publish only a reviewed commit and deterministic catalog. Keep signing keys outside the repository and CI. The connector must validate a release independently. See [architecture](docs/architecture.md).

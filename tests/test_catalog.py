@@ -1,0 +1,59 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from shutil import copytree
+
+import catalog
+
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.base = json.loads((catalog.ROOT / "llm/openai/provider.json").read_text())
+
+    def test_artifacts_match(self):
+        for name, raw in catalog.artifacts(catalog.ROOT).items():
+            self.assertEqual(raw, (catalog.ROOT / name).read_bytes())
+
+    def test_no_override_or_interpolation(self):
+        for key, value in (("schema", True), ("host", "api.arliai.com"), ("path", "/other"),
+                           ("path", "/v1/chat/completions?x=1"), ("headers", {}), ("code", "a"),
+                           ("auth", "credential"), ("id", "stripe"), ("checkout_host", None),
+                           ("version", "latest"), ("name", "[link]"), ("status", "verified")):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                catalog.validate(json.dumps({**self.base, key: value}))
+
+    def test_duplicate_keys_size_and_types(self):
+        for raw in ('{"schema":1,' + json.dumps(self.base)[1:], '[]', '{}', 'null', ' ' * 2049):
+            with self.assertRaises(ValueError):
+                catalog.validate(raw)
+
+    def test_new_provider_without_code(self):
+        record = dict(self.base, id="sandbox", name="Sandbox", host="sandbox.example.org", status="community")
+        self.assertEqual(catalog.validate(json.dumps(record)), record)
+        for host in ("127.0.0.1", "localhost", "a.internal", "api.stripe.com", "a:443",
+                     "a.b/p", "bad@api.example.org", "a.b.local", "a.b.arpa", "api.openai.com"):
+            with self.subTest(host=host), self.assertRaises(ValueError):
+                catalog.validate(json.dumps(dict(record, host=host)))
+
+    def test_checkout_is_protocol_specific(self):
+        for name in ("stripe", "betatransfer"):
+            record = json.loads((catalog.ROOT / "payments" / name / "provider.json").read_text())
+            for key, value in (("checkout_host", "other.example.org"), ("path", "/v1/refunds"),
+                               ("host", "other.example.org"), ("sign_fields", []), ("id", "bank")):
+                with self.assertRaises(ValueError):
+                    catalog.validate(json.dumps({**record, key: value}))
+
+    def test_explicit_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for family in ("llm", "payments"):
+                copytree(catalog.ROOT / family, root / family)
+            self.assertEqual(catalog.collect(root), catalog.collect(catalog.ROOT))
+            (root / "llm/openai/plugin.py").write_text("raise RuntimeError")
+            with self.assertRaises(ValueError):
+                catalog.collect(root)
+            (root / "llm/openai/plugin.py").unlink()
+            (root / "llm/openai").rename(root / "llm/unexpected")
+            with self.assertRaises(ValueError):
+                catalog.collect(root)

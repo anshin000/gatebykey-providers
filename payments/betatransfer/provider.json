@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "betatransfer",
+  "name": "BetaTransfer",
+  "version": "1.0.0",
+  "status": "maintained",
+  "protocol": "betatransfer-checkout-v1",
+  "host": null,
+  "path": "/api/payment",
+  "checkout_host": null
+}

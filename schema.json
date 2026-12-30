@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GateByKey provider 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "version",
+    "status",
+    "protocol",
+    "host",
+    "path"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,39}$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 .-]{0,59}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$"
+    },
+    "status": {
+      "enum": [
+        "maintained",
+        "community",
+        "experimental"
+      ]
+    },
+    "protocol": {
+      "enum": [
+        "chat-v1",
+        "stripe-checkout-v1",
+        "betatransfer-checkout-v1",
+        "nowpayments-invoice-v1",
+        "onecapital-order-v1"
+      ]
+    },
+    "host": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checkout_host": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path": {
+      "type": "string"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "protocol": {
+          "const": "chat-v1"
+        },
+        "host": {
+          "type": "string",
+          "maxLength": 253,
+          "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+        },
+        "path": {
+          "enum": [
+            "/v1/chat/completions",
+            "/chat/completions",
+            "/api/coding/paas/v4/chat/completions"
+          ]
+        }
+      },
+      "not": {
+        "required": [
+          "checkout_host"
+        ]
+      }
+    },
+    {
+      "required": [
+        "checkout_host"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "stripe-checkout-v1"
+        },
+        "id": {
+          "const": "stripe"
+        },
+        "host": {
+          "const": "api.stripe.com"
+        },
+        "path": {
+          "const": "/v1/checkout/sessions"
+        },
+        "checkout_host": {
+          "const": "checkout.stripe.com"
+        }
+      }
+    },
+    {
+      "required": [
+        "checkout_host"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "betatransfer-checkout-v1"
+        },
+        "id": {
+          "const": "betatransfer"
+        },
+        "host": {
+          "const": null
+        },
+        "path": {
+          "const": "/api/payment"
+        },
+        "checkout_host": {
+          "const": null
+        }
+      }
+    },
+    {
+      "not": {
+        "required": [
+          "checkout_host"
+        ]
+      },
+      "properties": {
+        "protocol": {
+          "const": "nowpayments-invoice-v1"
+        },
+        "id": {
+          "const": "nowpayments"
+        },
+        "host": {
+          "const": "api.nowpayments.io"
+        },
+        "path": {
+          "const": "/v1/invoice"
+        }
+      }
+    },
+    {
+      "not": {
+        "required": [
+          "checkout_host"
+        ]
+      },
+      "properties": {
+        "protocol": {
+          "const": "onecapital-order-v1"
+        },
+        "id": {
+          "const": "onecapital"
+        },
+        "host": {
+          "const": "api.1capital.capital"
+        },
+        "path": {
+          "const": "/v1/orders"
+        }
+      }
+    }
+  ]
+}

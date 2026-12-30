@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "stripe",
+  "name": "Stripe",
+  "version": "1.0.0",
+  "status": "maintained",
+  "protocol": "stripe-checkout-v1",
+  "host": "api.stripe.com",
+  "path": "/v1/checkout/sessions",
+  "checkout_host": "checkout.stripe.com"
+}

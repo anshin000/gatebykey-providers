@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "nowpayments",
+  "name": "NOWPayments",
+  "version": "1.0.0",
+  "status": "maintained",
+  "protocol": "nowpayments-invoice-v1",
+  "host": "api.nowpayments.io",
+  "path": "/v1/invoice"
+}

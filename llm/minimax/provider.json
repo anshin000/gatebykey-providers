@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "minimax",
+  "name": "MiniMax",
+  "version": "1.0.0",
+  "status": "maintained",
+  "protocol": "chat-v1",
+  "host": "api.minimax.io",
+  "path": "/v1/chat/completions"
+}

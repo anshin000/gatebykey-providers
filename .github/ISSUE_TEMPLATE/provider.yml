@@ -1,0 +1,30 @@
+name: Request a provider
+description: Propose a chat or payment integration using public documentation
+title: "[Provider] "
+body:
+  - type: markdown
+    attributes:
+      value: Use only public documentation and synthetic examples. Never submit API keys, live orders or logs.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider and official documentation URL
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Operation
+      options:
+        - Compatible text chat
+        - Checkout or invoice
+        - New protocol
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected request and safe failure behavior
+      description: Include the public hostname, path, authentication scheme name, response fields and any limits.
+    validations:
+      required: true
