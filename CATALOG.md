@@ -1,4 +1,4 @@
-# Provider catalog 0.1.0-rc.1
+# Provider catalog 0.1.0-rc.2
 
 Every entry uses POST over HTTPS. Hosts marked *owner* must be confirmed locally.
 OneCapital and NOWPayments run on Payment Gate only. Status describes maintenance, not a live transaction or an endorsement.

@@ -11,6 +11,25 @@ class CatalogTests(unittest.TestCase):
     def setUp(self):
         self.base = json.loads((catalog.ROOT / "llm/openai/provider.json").read_text())
 
+    def test_schema_pins_and_reservations_match_builder(self):
+        *pins, custom = catalog.SCHEMA["oneOf"][0]["oneOf"]
+        records = [item["properties"] for item in pins]
+        self.assertEqual({r["id"]["const"]: (r["host"]["const"], r["path"]["const"])
+                          for r in records}, catalog.PINNED)
+        props = custom["properties"]
+        self.assertEqual(set(props["id"]["not"]["enum"]), catalog.PINNED.keys() | catalog.PAYMENTS.keys())
+        self.assertEqual(set(props["host"]["not"]["enum"]), catalog.RESERVED)
+        self.assertEqual(set(props["status"]["enum"]), {"experimental", "community"})
+        self.assertEqual(set(props["path"]["enum"]), {"/v1/chat/completions", "/chat/completions"})
+
+    def test_reject_payment_aliases_reserved_paths_and_misleading_labels(self):
+        record = dict(self.base, id="demo", name="Demo", host="demo.example.org", status="community")
+        for change in ([{"id": code} for code in catalog.PAYMENTS] +
+                       [{"path": catalog.PINNED["zai"][1]}, {"status": "maintained"}, {"name": "Demo "},
+                        {"host": "demo.example.org\n"}, {"host": "demo.onion"}, {"name": "Demo\n"}]):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                catalog.validate(json.dumps(dict(record, **change)))
+
     def test_artifacts_match(self):
         for name, raw in catalog.artifacts(catalog.ROOT).items():
             self.assertEqual(raw, (catalog.ROOT / name).read_bytes())

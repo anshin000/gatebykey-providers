@@ -19,15 +19,15 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9-]{1,39}$"
+      "pattern": "^[a-z][a-z0-9-]{1,39}(?![\\s\\S])"
     },
     "name": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9 .-]{0,59}$"
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9 .-]{0,58}[A-Za-z0-9.-])?(?![\\s\\S])"
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$"
+      "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})(?![\\s\\S])"
     },
     "status": {
       "enum": [
@@ -70,7 +70,7 @@
         "host": {
           "type": "string",
           "maxLength": 253,
-          "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+          "pattern": "^(?!.*\\.(?:arpa|example|internal|invalid|local|localhost|onion|test)$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}(?![\\s\\S])"
         },
         "path": {
           "enum": [
@@ -84,7 +84,121 @@
         "required": [
           "checkout_host"
         ]
-      }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "id": {
+              "const": "arliai"
+            },
+            "host": {
+              "const": "api.arliai.com"
+            },
+            "path": {
+              "const": "/v1/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "deepseek"
+            },
+            "host": {
+              "const": "api.deepseek.com"
+            },
+            "path": {
+              "const": "/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "minimax"
+            },
+            "host": {
+              "const": "api.minimax.io"
+            },
+            "path": {
+              "const": "/v1/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "openai"
+            },
+            "host": {
+              "const": "api.openai.com"
+            },
+            "path": {
+              "const": "/v1/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "zai"
+            },
+            "host": {
+              "const": "api.z.ai"
+            },
+            "path": {
+              "const": "/api/coding/paas/v4/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "not": {
+                "enum": [
+                  "arliai",
+                  "betatransfer",
+                  "deepseek",
+                  "minimax",
+                  "nowpayments",
+                  "onecapital",
+                  "openai",
+                  "stripe",
+                  "zai"
+                ]
+              }
+            },
+            "host": {
+              "not": {
+                "enum": [
+                  "api.1capital.capital",
+                  "api.arliai.com",
+                  "api.deepseek.com",
+                  "api.minimax.io",
+                  "api.nowpayments.io",
+                  "api.openai.com",
+                  "api.stripe.com",
+                  "api.z.ai",
+                  "checkout.stripe.com",
+                  "merchant.betatransfer.io"
+                ]
+              }
+            },
+            "status": {
+              "enum": [
+                "experimental",
+                "community"
+              ]
+            },
+            "path": {
+              "enum": [
+                "/v1/chat/completions",
+                "/chat/completions"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "required": [
