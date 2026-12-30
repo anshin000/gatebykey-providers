@@ -2,6 +2,11 @@
 
 Use synthetic examples. Never attach credentials, raw logs, live orders, screenshots of dashboards or production traffic.
 
+## Where to contribute
+
+- **This repository** covers JSON provider records, the schema, the offline builder and catalog documentation. [Pick a first issue](https://github.com/anshin000/gatebykey-providers/labels/good%20first%20issue) or [browse requests for help](https://github.com/anshin000/gatebykey-providers/labels/help%20wanted). Check the assignee and comments before starting.
+- **[GateByKey VDS](https://github.com/anshin000/gatebykey-vds)** covers the self-hosted installer, local grants and the code that signs or sends requests. [Use the connector guide](https://github.com/anshin000/gatebykey-vds/blob/main/CONTRIBUTING.md#provider-contributions) for changes there. Link related issues across both projects.
+
 ## Compatible text chat
 
 1. Check the provider’s official documentation for the exact hostname, endpoint and authentication. Link it in the pull request. Confirm that the provider accepts the basic messages, model and token limit fields and returns an assistant message with token counts.
@@ -19,11 +24,11 @@ git diff --check
 
 ## Payment and new protocol proposals
 
-Use the [provider request form](.github/ISSUE_TEMPLATE/provider.yml). Describe amounts in minor units, currencies, retries, callbacks, idempotency, confirmation and failure recovery. A new gateway-only record requires a corresponding reviewed protocol and destination policy. A new VDS operation additionally needs local order validation and response filtering. Never add a user-controlled signing template or runnable handler here.
+Use the [provider request form](https://github.com/anshin000/gatebykey-providers/issues/new?template=provider.yml). Describe amounts in minor units, currencies, retries, callbacks, idempotency, confirmation and failure recovery. A new gateway-only record requires a corresponding reviewed protocol and destination policy. A new VDS operation additionally needs local order validation and response filtering. Never add a user-controlled signing template or runnable handler here.
 
 ## Review and release
 
 - A provider version tracks that record. A catalog version tracks the entire release. Use semantic versions and increment a record version when its meaning changes.
 - Keep existing IDs and endpoints stable. Use a new ID and a new owner-approved grant for a new destination. A change to a built-in endpoint also requires a reviewed connector change.
 - Maintainers check names, domains, provenance and synthetic request captures. Status changes require review. `maintained` denotes a project-maintained profile, `community` a contributor-maintained entry and `experimental` an early integration. None proves successful live payments.
-- Publish only a reviewed commit and deterministic catalog. Keep signing keys outside the repository and CI. The connector must validate a release independently. See [architecture](docs/architecture.md).
+- Publish only a reviewed commit and deterministic catalog. Keep signing keys outside the repository and CI. The connector must validate a release independently. See [how to verify a bundled catalog](docs/architecture.md#verify-the-bundled-catalog).

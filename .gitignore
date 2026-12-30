@@ -9,6 +9,7 @@
 !/.github/pull_request_template.md
 !/.github/ISSUE_TEMPLATE/
 !/.github/ISSUE_TEMPLATE/provider.yml
+!/.github/ISSUE_TEMPLATE/config.yml
 !/.github/workflows/
 !/.github/workflows/check.yml
 !/LICENSE
@@ -23,6 +24,8 @@
 !/catalog.sha256
 !/docs/
 !/docs/architecture.md
+!/docs/banner.jpg
+!/docs/catalog-to-vds.svg
 !/llm/
 !/llm/*/
 !/llm/*/provider.json

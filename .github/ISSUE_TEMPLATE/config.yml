@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: GateByKey VDS connector
+    url: https://github.com/anshin000/gatebykey-vds/issues/new?template=bug_report.md
+    about: Report installer, local policy or connector bugs with synthetic data.
+  - name: Report a security concern privately
+    url: https://github.com/anshin000/gatebykey-providers/security/policy
+    about: Follow the security policy before sharing any details.

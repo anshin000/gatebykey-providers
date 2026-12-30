@@ -20,6 +20,23 @@ The builder sorts records by ID. The release format is compact ASCII JSON with s
 
 External signatures are raw 64-byte Ed25519 signatures over the ASCII domain `GateByKey/providers/v1`, one zero byte and the exact catalog bytes. Supply a separate verified public key and an independently approved SHA-256. Do not trust a key shipped with an unreviewed download. A detached signature does not establish freshness. Pin the intended version by digest. Signed updates cannot modify existing grants.
 
+## Verify the bundled catalog
+
+[GateByKey VDS](https://github.com/anshin000/gatebykey-vds) includes a reviewed copy of `catalog.json` in [provider_data.py](https://github.com/anshin000/gatebykey-vds/blob/main/gate_connector/provider_data.py). The connector reads that copy locally. Updating this repository leaves existing nodes and grants unchanged.
+
+To reproduce the **Providers 0.1.0-rc.2 / VDS 0.3.0-rc.2** comparison, use a fresh working directory on a development machine. Review both tagged sources before running them. After cloning, the check uses Python 3.11+ and works offline.
+
+```sh
+git clone --branch v0.1.0-rc.2 --depth 1 https://github.com/anshin000/gatebykey-providers.git
+git clone --branch v0.3.0-rc.2 --depth 1 https://github.com/anshin000/gatebykey-vds.git
+python3 -IB gatebykey-vds/tools/pin_catalog.py gatebykey-providers/catalog.json \
+  --sha256 c4b359953753d71ea61cbcf8fa4679273ac9a03b21101e303dcb54fbe17bbcc2
+```
+
+Look for `Checked catalog` followed by that digest. The [comparison tool](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.2/tools/pin_catalog.py) checks the schema and the exact embedded bytes. This command leaves the snapshot unchanged. Two different release pairs may legitimately differ.
+
+This example checks consistency. For deployment, obtain the expected digest independently and follow the [VDS verification guide](https://github.com/anshin000/gatebykey-vds/blob/main/OPERATIONS.md#verify-the-release). To configure an account, [create a local grant](https://github.com/anshin000/gatebykey-vds/blob/main/docs/providers.md#create-a-local-grant).
+
 ## Sources for reviewers
 
 Review [OpenAI chat](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/), [ArliAI text](https://www.arliai.com/docs/api/text), [DeepSeek](https://api-docs.deepseek.com/), [MiniMax](https://platform.minimax.io/docs/guides/text-generation), [Z.ai](https://docs.z.ai/guides/overview/quick-start) and [Stripe Checkout](https://docs.stripe.com/api/checkout/sessions/create). Use merchant-specific documentation to confirm payment account configuration. The [OWASP SSRF prevention guide](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) explains why approved destinations, redirects and network controls need separate checks.

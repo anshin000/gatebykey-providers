@@ -1,10 +1,13 @@
 name: Request a provider
 description: Propose a chat or payment integration using public documentation
 title: "[Provider] "
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
-      value: Use only public documentation and synthetic examples. Never submit API keys, live orders or logs.
+      value: |
+        Check the [catalog](https://github.com/anshin000/gatebykey-providers/blob/main/CATALOG.md) and [existing requests](https://github.com/anshin000/gatebykey-providers/issues) first. For an installer or connector bug, use [GateByKey VDS](https://github.com/anshin000/gatebykey-vds/issues/new?template=bug_report.md).
+        Use only public documentation and synthetic examples. Never submit API keys, live orders or logs.
   - type: input
     id: provider
     attributes:
@@ -21,6 +24,15 @@ body:
         - New protocol
     validations:
       required: true
+  - type: dropdown
+    id: execution
+    attributes:
+      label: Where would you use this provider?
+      options:
+        - Self-hosted GateByKey VDS
+        - API Gate or Payment Gate
+        - Both
+        - Unsure
   - type: textarea
     id: behavior
     attributes:

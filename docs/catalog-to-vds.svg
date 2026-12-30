@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="186" viewBox="0 0 1160 186" role="img" aria-labelledby="name description">
+  <title id="name">From a provider record to a local grant</title>
+  <desc id="description">Contributors describe an API in JSON. Maintainers review and bundle the catalog with a connector release. Only the VDS owner can approve access on their node.</desc>
+  <rect x="1" y="1" width="1158" height="184" rx="20" fill="#fff9f1" stroke="#e8dacc" stroke-width="2"/>
+  <g stroke="#b37c3a" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3">
+    <path d="M259 52h253m-12-10 12 10-12 10m147-10h253m-12-10 12 10-12 10"/>
+    <path stroke="#e7c093" d="M259 52h218m180 0h203"/>
+  </g>
+  <g fill="#382032">
+    <circle cx="192" cy="52" r="37"/>
+    <circle cx="580" cy="52" r="37"/>
+    <circle cx="968" cy="52" r="37"/>
+  </g>
+  <g fill="none" stroke="#ffd28a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M185 34c-12 0-1 18-13 18 12 0 1 18 13 18m14-36c12 0 1 18 13 18-12 0-1 18-13 18"/>
+    <path d="m560 42 20-10 20 10-20 10Z M560 52l20 10 20-10m-40 10 20 10 20-10"/>
+    <path d="M968 31c6 5 12 7 18 8v12c0 12-10 18-18 22-8-4-18-10-18-22V39c6-1 12-3 18-8Z M960 51l6 6 11-12"/>
+  </g>
+  <g text-anchor="middle" font-family="Inter, Arial, sans-serif">
+    <g fill="#382032" font-size="29" font-weight="700">
+      <text x="192" y="125">Providers</text>
+      <text x="580" y="125">Connector release</text>
+      <text x="968" y="125">Your VDS</text>
+    </g>
+    <g fill="#765137" font-size="23">
+      <text x="192" y="158">API host and path</text>
+      <text x="580" y="158">Reviewed catalog snapshot</text>
+      <text x="968" y="158">Account and limits</text>
+    </g>
+  </g>
+</svg>
