@@ -9,7 +9,7 @@
 <p align="center">
   <a href="CATALOG.md"><strong>Browse the catalog</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/anshin000/gatebykey-providers/issues/new?template=llm.yml"><strong>Suggest any LLM</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/anshin000/gatebykey-providers/issues/new?template=provider.yml">Request a payment provider</a> &nbsp; · &nbsp;
+  <a href="https://github.com/anshin000/gatebykey-providers/issues/new?template=payment.yml">Request a payment provider</a> &nbsp; · &nbsp;
   <a href="CONTRIBUTING.md">Contribute</a> &nbsp; · &nbsp;
   <a href="https://github.com/anshin000/gatebykey-vds"><strong>Run GateByKey VDS →</strong></a>
 </p>

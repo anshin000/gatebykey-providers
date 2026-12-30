@@ -1,0 +1,19 @@
+name: Suggest a payment provider
+description: Enter the provider’s name in the title. No account or API details needed.
+labels: ["provider-request", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Put the payment provider’s name in the issue title.** That's all we need to get started.
+        If someone has [already requested it](https://github.com/anshin000/gatebykey-providers/issues?q=is%3Aissue%20is%3Aopen%20label%3Allm%2Cprovider-request%20sort%3Areactions-%2B1-desc), add a 👍 to the original issue to vote for it.
+
+        This issue is public. Never share credentials, customer information, payment links or transaction details.
+  - type: textarea
+    id: context
+    attributes:
+      label: What would you like to support?
+      description: Optional. A country, currency, payment method or link to public API docs can help us understand your request.
+      placeholder: I’d like to accept payments in EUR using hosted checkout.
+    validations:
+      required: false

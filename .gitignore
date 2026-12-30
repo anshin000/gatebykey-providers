@@ -9,6 +9,7 @@
 !/.github/pull_request_template.md
 !/.github/ISSUE_TEMPLATE/
 !/.github/ISSUE_TEMPLATE/llm.yml
+!/.github/ISSUE_TEMPLATE/payment.yml
 !/.github/ISSUE_TEMPLATE/provider.yml
 !/.github/ISSUE_TEMPLATE/config.yml
 !/.github/workflows/
