@@ -37,6 +37,16 @@ Look for `Checked catalog` followed by that digest. The [comparison tool](https:
 
 This example checks consistency. For deployment, obtain the expected digest independently and follow the [VDS verification guide](https://github.com/anshin000/gatebykey-vds/blob/main/OPERATIONS.md#verify-the-release). To configure an account, [create a local grant](https://github.com/anshin000/gatebykey-vds/blob/main/docs/providers.md#create-a-local-grant).
 
+## Mistral AI text chat
+
+**Decision 2** · The GateByKey maintainers use the existing `chat-v1` adapter for the experimental [Mistral AI record](../llm/mistral/provider.json). API Gate and VDS maintainers own runtime review.
+
+- [Mistral’s chat examples](https://docs.mistral.ai/inference/conversations/chat-completion) show a bearer-authenticated `POST` to `https://api.mistral.ai/v1/chat/completions`. The trusted adapter sets the header using the credential for this account.
+- Use `model`, text `messages` and `max_tokens` as described in the [chat API reference](https://docs.mistral.ai/api/endpoint/chat). The account owner chooses the allowed models and limits.
+- Expect a single assistant message with string `choices[0].message.content` and integer `usage.prompt_tokens` and `usage.completion_tokens`. Streaming, content arrays, tools and agent endpoints are outside this profile.
+
+The [offline tests](../tests/test_mistral.py) check the destination and reject extra headers, an agent route and a reserved host. Live model compatibility still needs verification. Enabling this profile requires a reviewed catalog and a separate account grant.
+
 ## Sources for reviewers
 
 Review [OpenAI chat](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/), [ArliAI text](https://www.arliai.com/docs/api/text), [DeepSeek](https://api-docs.deepseek.com/), [MiniMax](https://platform.minimax.io/docs/guides/text-generation), [Z.ai](https://docs.z.ai/guides/overview/quick-start) and [Stripe Checkout](https://docs.stripe.com/api/checkout/sessions/create). Use merchant-specific documentation to confirm payment account configuration. The [OWASP SSRF prevention guide](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) explains why approved destinations, redirects and network controls need separate checks.

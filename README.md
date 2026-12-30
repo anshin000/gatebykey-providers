@@ -33,6 +33,8 @@
 
 For the exact hosts, paths and maintenance status, see the [full catalog](CATALOG.md). Chat profiles cover text messages. Z.ai uses the coding endpoint. BetaTransfer requires merchant-approved destinations.
 
+**Experimental chat profile** · [Mistral AI](llm/mistral/provider.json) covers non-streaming text chat. See the [compatibility notes](docs/architecture.md#mistral-ai-text-chat) before using it. Existing VDS releases keep their bundled catalog.
+
 ## How Providers and VDS work together
 
 [![Maintainers review a provider record and bundle a snapshot with GateByKey VDS. The server owner grants access separately.](docs/catalog-to-vds.svg)](docs/architecture.md#verify-the-bundled-catalog)

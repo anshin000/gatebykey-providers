@@ -1,4 +1,4 @@
-# Provider catalog 0.1.0-rc.2
+# Provider catalog 0.1.0-rc.3
 
 Every entry uses POST over HTTPS. Hosts marked *owner* must be confirmed locally.
 OneCapital and NOWPayments run on Payment Gate only. Status describes maintenance, not a live transaction or an endorsement.
@@ -9,6 +9,7 @@ OneCapital and NOWPayments run on Payment Gate only. Status describes maintenanc
 | [BetaTransfer](payments/betatransfer/provider.json) | betatransfer-checkout-v1 | *owner* | /api/payment | maintained | 1.0.0 |
 | [DeepSeek](llm/deepseek/provider.json) | chat-v1 | api.deepseek.com | /chat/completions | experimental | 1.0.0 |
 | [MiniMax](llm/minimax/provider.json) | chat-v1 | api.minimax.io | /v1/chat/completions | maintained | 1.0.0 |
+| [Mistral AI](llm/mistral/provider.json) | chat-v1 | api.mistral.ai | /v1/chat/completions | experimental | 1.0.0 |
 | [NOWPayments](payments/nowpayments/provider.json) | nowpayments-invoice-v1 | api.nowpayments.io | /v1/invoice | maintained | 1.0.0 |
 | [OneCapital](payments/onecapital/provider.json) | onecapital-order-v1 | api.1capital.capital | /v1/orders | maintained | 1.0.0 |
 | [OpenAI](llm/openai/provider.json) | chat-v1 | api.openai.com | /v1/chat/completions | maintained | 1.0.0 |
