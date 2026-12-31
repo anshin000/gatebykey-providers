@@ -9,15 +9,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SCHEMA = json.loads((ROOT / "schema.json").read_text("ascii"))
 PINNED = {
+    "gemini": ("generativelanguage.googleapis.com", "/v1beta/openai/chat/completions"),
+    "groq": ("api.groq.com", "/openai/v1/chat/completions"),
     "minimax": ("api.minimax.io", "/v1/chat/completions"),
+    "mistral": ("api.mistral.ai", "/v1/chat/completions"),
     "zai": ("api.z.ai", "/api/coding/paas/v4/chat/completions"),
     "openai": ("api.openai.com", "/v1/chat/completions"),
     "arliai": ("api.arliai.com", "/v1/chat/completions"),
     "deepseek": ("api.deepseek.com", "/chat/completions"),
+    "xai": ("api.x.ai", "/v1/chat/completions"),
 }
 FIXED = {v["properties"]["id"]["const"]: v for v in SCHEMA["oneOf"][1:]}
 RESERVED = {host for host, _ in PINNED.values()} | {"api.stripe.com", "checkout.stripe.com",
-                                                   "merchant.betatransfer.io", "api.nowpayments.io", "api.1capital.capital", "contentgenerator.aigirlfactory.com"}
+                                                   "merchant.betatransfer.io", "api.nowpayments.io", "api.1capital.capital",
+                                                   "contentgenerator.aigirlfactory.com", "api.anthropic.com"}
 
 
 def check(condition):
@@ -68,7 +73,11 @@ def validate(raw):
 
 
 def category(d):
-    return {"chat-v1":"llm", "generation-v1":"media"}.get(d["protocol"], "payments")
+    return {
+        "chat-v1": "llm",
+        "anthropic-messages-v1": "llm",
+        "generation-v1": "media",
+    }.get(d["protocol"], "payments")
 
 def collect(root):
     records, hosts, names = {}, set(), set()

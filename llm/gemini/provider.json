@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "gemini",
+  "name": "Google Gemini",
+  "version": "1.0.0",
+  "status": "experimental",
+  "protocol": "chat-v1",
+  "host": "generativelanguage.googleapis.com",
+  "path": "/v1beta/openai/chat/completions"
+}

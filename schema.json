@@ -43,7 +43,8 @@
         "betatransfer-checkout-v1",
         "nowpayments-invoice-v1",
         "onecapital-order-v1",
-        "generation-v1"
+        "generation-v1",
+        "anthropic-messages-v1"
       ]
     },
     "host": {
@@ -80,7 +81,9 @@
           "enum": [
             "/v1/chat/completions",
             "/chat/completions",
-            "/api/coding/paas/v4/chat/completions"
+            "/api/coding/paas/v4/chat/completions",
+            "/v1beta/openai/chat/completions",
+            "/openai/v1/chat/completions"
           ]
         }
       },
@@ -119,6 +122,32 @@
         {
           "properties": {
             "id": {
+              "const": "gemini"
+            },
+            "host": {
+              "const": "generativelanguage.googleapis.com"
+            },
+            "path": {
+              "const": "/v1beta/openai/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "groq"
+            },
+            "host": {
+              "const": "api.groq.com"
+            },
+            "path": {
+              "const": "/openai/v1/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
               "const": "minimax"
             },
             "host": {
@@ -132,10 +161,36 @@
         {
           "properties": {
             "id": {
+              "const": "mistral"
+            },
+            "host": {
+              "const": "api.mistral.ai"
+            },
+            "path": {
+              "const": "/v1/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
               "const": "openai"
             },
             "host": {
               "const": "api.openai.com"
+            },
+            "path": {
+              "const": "/v1/chat/completions"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "xai"
+            },
+            "host": {
+              "const": "api.x.ai"
             },
             "path": {
               "const": "/v1/chat/completions"
@@ -169,7 +224,12 @@
                   "openai",
                   "stripe",
                   "zai",
-                  "contentgenerator"
+                  "contentgenerator",
+                  "anthropic",
+                  "gemini",
+                  "groq",
+                  "mistral",
+                  "xai"
                 ]
               }
             },
@@ -186,7 +246,12 @@
                   "api.z.ai",
                   "checkout.stripe.com",
                   "merchant.betatransfer.io",
-                  "contentgenerator.aigirlfactory.com"
+                  "contentgenerator.aigirlfactory.com",
+                  "api.anthropic.com",
+                  "generativelanguage.googleapis.com",
+                  "api.groq.com",
+                  "api.mistral.ai",
+                  "api.x.ai"
                 ]
               }
             },
@@ -370,6 +435,38 @@
           }
         }
       }
+    },
+    {
+      "properties": {
+        "protocol": {
+          "const": "anthropic-messages-v1"
+        },
+        "id": {
+          "const": "anthropic"
+        },
+        "host": {
+          "const": "api.anthropic.com"
+        },
+        "path": {
+          "const": "/v1/messages"
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "checkout_host"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "operations"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

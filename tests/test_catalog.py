@@ -72,6 +72,16 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(field=key), self.assertRaises(ValueError):
                 catalog.validate(json.dumps({**record, key:value}))
 
+    def test_native_anthropic_destination_is_fixed(self):
+        record = json.loads((catalog.ROOT / "llm/anthropic/provider.json").read_text())
+        self.assertEqual(catalog.validate(json.dumps(record)), record)
+        for change in (
+            {"id": "other"}, {"host": "other.example.org"}, {"path": "/v1/chat/completions"},
+            {"protocol": "chat-v1"}, {"headers": {}},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                catalog.validate(json.dumps(dict(record, **change)))
+
     def test_explicit_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
