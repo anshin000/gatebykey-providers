@@ -31,10 +31,11 @@
 
 ## Choose a provider
 
-**Connecting an application?** [Choose a setup](https://gatebykey.com/quickstart/#connection-paths) before picking a record. Automatic **Free** and **Connect** setup supports Python text chat with one fixed OpenAI model. **[Cloud Free](https://github.com/anshin000/gatebykey-vds/blob/main/INTEGRATIONS.md)** supports these nine providers using your own credentials. [OpenAI WIF](https://github.com/anshin000/gatebykey-vds/blob/main/WIF.md) and a [simulator](https://github.com/anshin000/gatebykey-vds/blob/main/CLOUD.md) are separate options. For **Private**, check the [profiles bundled with VDS v0.3.0-rc.2](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.2/docs/providers.md) and the [support table](https://gatebykey.com/integrations/#provider-matrix). Adding a record here does not install a VDS adapter or authorize a request.
+**Connecting an application?** [Choose a setup](https://gatebykey.com/quickstart/#connection-paths) before picking a record. Automatic **Free** and **Connect** setup supports Python text chat with one fixed OpenAI model. **[Cloud Free](https://github.com/anshin000/gatebykey-vds/blob/main/INTEGRATIONS.md)** supports these ten providers using your own credentials. [OpenAI WIF](https://github.com/anshin000/gatebykey-vds/blob/main/WIF.md) and a [simulator](https://github.com/anshin000/gatebykey-vds/blob/main/CLOUD.md) are separate options. For **Private**, check the [profiles bundled with VDS v0.3.0-rc.2](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.2/docs/providers.md) and the [support table](https://gatebykey.com/integrations/#provider-matrix). Adding a record here does not install a VDS adapter or authorize a request.
 
 | Operation | Open the JSON record | Where it runs |
 | --- | --- | --- |
+| Media generation · experimental | [ContentGenerator](media/contentgenerator/provider.json) | [Cloud Free and VDS main](docs/generation.md) |
 | LLM chat | [OpenAI](llm/openai/provider.json) · [MiniMax](llm/minimax/provider.json) · [Z.ai Coding](llm/zai/provider.json) | Cloud Free, API Gate or your VDS |
 | LLM chat · experimental | [ArliAI](llm/arliai/provider.json) · [DeepSeek](llm/deepseek/provider.json) | Cloud Free, API Gate or your VDS |
 | Checkout links | [Stripe](payments/stripe/provider.json) · [BetaTransfer](payments/betatransfer/provider.json) | Cloud Free, Payment Gate or your VDS |

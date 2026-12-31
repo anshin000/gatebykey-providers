@@ -15,9 +15,9 @@ PINNED = {
     "arliai": ("api.arliai.com", "/v1/chat/completions"),
     "deepseek": ("api.deepseek.com", "/chat/completions"),
 }
-PAYMENTS = {v["properties"]["id"]["const"]: v for v in SCHEMA["oneOf"][1:]}
+FIXED = {v["properties"]["id"]["const"]: v for v in SCHEMA["oneOf"][1:]}
 RESERVED = {host for host, _ in PINNED.values()} | {"api.stripe.com", "checkout.stripe.com",
-                                                   "merchant.betatransfer.io", "api.nowpayments.io", "api.1capital.capital"}
+                                                   "merchant.betatransfer.io", "api.nowpayments.io", "api.1capital.capital", "contentgenerator.aigirlfactory.com"}
 
 
 def check(condition):
@@ -53,23 +53,26 @@ def validate(raw):
         host = d["host"]
         check(type(host) is str and len(host) <= 253 and re.fullmatch(props["host"]["pattern"], host))
         check(host.split(".")[-1] not in {"local", "localhost", "internal", "invalid", "test", "example", "onion", "arpa"})
-        check(d["path"] in props["path"]["enum"] and d["id"] not in PAYMENTS)
+        check(d["path"] in props["path"]["enum"] and d["id"] not in FIXED)
         if d["id"] in PINNED:
             check((host, d["path"]) == PINNED[d["id"]])
         else:
             check(d["path"] in ("/v1/chat/completions", "/chat/completions"))
             check(host not in RESERVED and d["status"] in ("experimental", "community"))
     else:
-        check(d["id"] in PAYMENTS)
-        props = PAYMENTS[d["id"]]["properties"]
+        check(d["id"] in FIXED)
+        props = FIXED[d["id"]]["properties"]
         check(set(d) == fields | set(props))
         check(all(d[k] == rule["const"] for k, rule in props.items()))
     return d
 
 
+def category(d):
+    return {"chat-v1":"llm", "generation-v1":"media"}.get(d["protocol"], "payments")
+
 def collect(root):
     records, hosts, names = {}, set(), set()
-    for family in ("llm", "payments"):
+    for family in ("llm", "payments", "media"):
         folder = root / family
         check(stat.S_ISDIR(folder.lstat().st_mode))
         for child in folder.iterdir():
@@ -78,12 +81,12 @@ def collect(root):
             record = validate(read(child / "provider.json", 2048))
             key = record["id"]
             check(child.name == key and key not in records)
-            check((record["protocol"] == "chat-v1") == (family == "llm"))
+            check(family == category(record))
             check(record["host"] not in hosts and record["name"].lower() not in names)
             records[key] = record
             hosts.add(record["host"])
             names.add(record["name"].lower())
-    check(set(PINNED) | set(PAYMENTS) <= records.keys() and len(records) <= 128)
+    check(set(PINNED) | set(FIXED) <= records.keys() and len(records) <= 128)
     return [records[k] for k in sorted(records)]
 
 
@@ -94,12 +97,12 @@ def artifacts(root):
     bundle = {"schema": 1, "version": version, "providers": records}
     raw = (json.dumps(bundle, sort_keys=True, separators=(",", ":")) + "\n").encode()
     check(len(raw) <= 65536)
-    lines = ["# Provider catalog " + version, "", "Every entry uses POST over HTTPS. Hosts marked *owner* must be confirmed locally.",
-             "OneCapital and NOWPayments run on Payment Gate only. Status describes maintenance, not a live transaction or an endorsement.", "",
+    lines = ["# Provider catalog " + version, "", "All destinations use HTTPS. The media record lists the allowed methods and paths. Hosts marked *owner* must be confirmed locally.",
+             "Check the runtime support matrix for each mode. Status describes maintenance, not a live transaction or an endorsement.", "",
              "| Provider | Protocol | Host | Path | Status | Version |",
              "| --- | --- | --- | --- | --- | --- |"]
     for row in records:
-        folder = "llm" if row["protocol"] == "chat-v1" else "payments"
+        folder = category(row)
         link = f"[{row['name']}]({folder}/{row['id']}/provider.json)"
         lines.append("| " + " | ".join([link, row["protocol"], row["host"] or "*owner*",
                                        row["path"], row["status"], row["version"]]) + " |")

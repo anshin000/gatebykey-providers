@@ -42,7 +42,8 @@
         "stripe-checkout-v1",
         "betatransfer-checkout-v1",
         "nowpayments-invoice-v1",
-        "onecapital-order-v1"
+        "onecapital-order-v1",
+        "generation-v1"
       ]
     },
     "host": {
@@ -59,6 +60,9 @@
     },
     "path": {
       "type": "string"
+    },
+    "operations": {
+      "type": "object"
     }
   },
   "oneOf": [
@@ -164,7 +168,8 @@
                   "onecapital",
                   "openai",
                   "stripe",
-                  "zai"
+                  "zai",
+                  "contentgenerator"
                 ]
               }
             },
@@ -180,7 +185,8 @@
                   "api.stripe.com",
                   "api.z.ai",
                   "checkout.stripe.com",
-                  "merchant.betatransfer.io"
+                  "merchant.betatransfer.io",
+                  "contentgenerator.aigirlfactory.com"
                 ]
               }
             },
@@ -196,6 +202,15 @@
                 "/chat/completions"
               ]
             }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "operations"
+            ]
           }
         }
       ]
@@ -220,7 +235,16 @@
         "checkout_host": {
           "const": "checkout.stripe.com"
         }
-      }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "operations"
+            ]
+          }
+        }
+      ]
     },
     {
       "required": [
@@ -242,7 +266,16 @@
         "checkout_host": {
           "const": null
         }
-      }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "operations"
+            ]
+          }
+        }
+      ]
     },
     {
       "not": {
@@ -263,7 +296,16 @@
         "path": {
           "const": "/v1/invoice"
         }
-      }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "operations"
+            ]
+          }
+        }
+      ]
     },
     {
       "not": {
@@ -283,6 +325,49 @@
         },
         "path": {
           "const": "/v1/orders"
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "operations"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "required": [
+        "operations"
+      ],
+      "not": {
+        "required": [
+          "checkout_host"
+        ]
+      },
+      "properties": {
+        "protocol": {
+          "const": "generation-v1"
+        },
+        "id": {
+          "const": "contentgenerator"
+        },
+        "host": {
+          "const": "contentgenerator.aigirlfactory.com"
+        },
+        "path": {
+          "const": "/api/gf/generation-api/v1"
+        },
+        "operations": {
+          "const": {
+            "models": "GET /models",
+            "estimate": "POST /estimate",
+            "image": "POST /images",
+            "video": "POST /videos/create",
+            "status": "GET /jobs/{job_id}/status",
+            "asset": "GET /assets/{asset_id}/file"
+          }
         }
       }
     }

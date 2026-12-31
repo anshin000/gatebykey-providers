@@ -44,3 +44,7 @@ __pycache__/
 .env*
 build/
 *.sig
+!/media/
+!/media/contentgenerator/
+!/media/contentgenerator/provider.json
+!/docs/generation.md

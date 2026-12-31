@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "contentgenerator",
+  "name": "ContentGenerator",
+  "version": "1.0.0",
+  "status": "experimental",
+  "protocol": "generation-v1",
+  "host": "contentgenerator.aigirlfactory.com",
+  "path": "/api/gf/generation-api/v1",
+  "operations": {
+    "models": "GET /models",
+    "estimate": "POST /estimate",
+    "image": "POST /images",
+    "video": "POST /videos/create",
+    "status": "GET /jobs/{job_id}/status",
+    "asset": "GET /assets/{asset_id}/file"
+  }
+}

@@ -7,4 +7,4 @@ stack: [json, python]
 uses:
   llm: api-gate
   payments: payment-gate
-decisions: [docs/architecture.md]
+decisions: [docs/architecture.md, docs/generation.md]

@@ -17,14 +17,14 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual({r["id"]["const"]: (r["host"]["const"], r["path"]["const"])
                           for r in records}, catalog.PINNED)
         props = custom["properties"]
-        self.assertEqual(set(props["id"]["not"]["enum"]), catalog.PINNED.keys() | catalog.PAYMENTS.keys())
+        self.assertEqual(set(props["id"]["not"]["enum"]), catalog.PINNED.keys() | catalog.FIXED.keys())
         self.assertEqual(set(props["host"]["not"]["enum"]), catalog.RESERVED)
         self.assertEqual(set(props["status"]["enum"]), {"experimental", "community"})
         self.assertEqual(set(props["path"]["enum"]), {"/v1/chat/completions", "/chat/completions"})
 
     def test_reject_payment_aliases_reserved_paths_and_misleading_labels(self):
         record = dict(self.base, id="demo", name="Demo", host="demo.example.org", status="community")
-        for change in ([{"id": code} for code in catalog.PAYMENTS] +
+        for change in ([{"id": code} for code in catalog.FIXED] +
                        [{"path": catalog.PINNED["zai"][1]}, {"status": "maintained"}, {"name": "Demo "},
                         {"host": "demo.example.org\n"}, {"host": "demo.onion"}, {"name": "Demo\n"}]):
             with self.subTest(change=change), self.assertRaises(ValueError):
@@ -63,10 +63,19 @@ class CatalogTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     catalog.validate(json.dumps({**record, key: value}))
 
+    def test_generation_set_is_closed(self):
+        record = json.loads((catalog.ROOT / "media/contentgenerator/provider.json").read_text())
+        self.assertEqual(catalog.validate(json.dumps(record)), record)
+        for key, value in (("host", "other.example.org"), ("path", "/other"),
+                           ("operations", dict(record["operations"], asset="GET /other")),
+                           ("operations", {}), ("headers", {}), ("url", "https://example.org")):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                catalog.validate(json.dumps({**record, key:value}))
+
     def test_explicit_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for family in ("llm", "payments"):
+            for family in ("llm", "payments", "media"):
                 copytree(catalog.ROOT / family, root / family)
             self.assertEqual(catalog.collect(root), catalog.collect(catalog.ROOT))
             (root / "llm/openai/plugin.py").write_text("raise RuntimeError")

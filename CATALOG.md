@@ -1,12 +1,13 @@
-# Provider catalog 0.1.0-rc.2
+# Provider catalog 0.1.0-rc.3
 
-Every entry uses POST over HTTPS. Hosts marked *owner* must be confirmed locally.
-OneCapital and NOWPayments run on Payment Gate only. Status describes maintenance, not a live transaction or an endorsement.
+All destinations use HTTPS. The media record lists the allowed methods and paths. Hosts marked *owner* must be confirmed locally.
+Check the runtime support matrix for each mode. Status describes maintenance, not a live transaction or an endorsement.
 
 | Provider | Protocol | Host | Path | Status | Version |
 | --- | --- | --- | --- | --- | --- |
 | [ArliAI](llm/arliai/provider.json) | chat-v1 | api.arliai.com | /v1/chat/completions | experimental | 1.0.0 |
 | [BetaTransfer](payments/betatransfer/provider.json) | betatransfer-checkout-v1 | *owner* | /api/payment | maintained | 1.0.0 |
+| [ContentGenerator](media/contentgenerator/provider.json) | generation-v1 | contentgenerator.aigirlfactory.com | /api/gf/generation-api/v1 | experimental | 1.0.0 |
 | [DeepSeek](llm/deepseek/provider.json) | chat-v1 | api.deepseek.com | /chat/completions | experimental | 1.0.0 |
 | [MiniMax](llm/minimax/provider.json) | chat-v1 | api.minimax.io | /v1/chat/completions | maintained | 1.0.0 |
 | [NOWPayments](payments/nowpayments/provider.json) | nowpayments-invoice-v1 | api.nowpayments.io | /v1/invoice | maintained | 1.0.0 |
