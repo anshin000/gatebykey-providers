@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "moonshot",
+  "name": "Moonshot AI",
+  "version": "1.0.0",
+  "status": "experimental",
+  "protocol": "chat-v1",
+  "host": "api.moonshot.ai",
+  "path": "/v1/chat/completions"
+}

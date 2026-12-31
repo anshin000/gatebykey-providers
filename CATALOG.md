@@ -1,4 +1,4 @@
-# Provider catalog 0.1.0-rc.4
+# Provider catalog 0.1.0-rc.5
 
 All destinations use HTTPS. The media record lists the allowed methods and paths. Hosts marked *owner* must be confirmed locally.
 Check the runtime support matrix for each mode. Status describes maintenance, not a live transaction or an endorsement.
@@ -14,6 +14,7 @@ Check the runtime support matrix for each mode. Status describes maintenance, no
 | [Groq](llm/groq/provider.json) | chat-v1 | api.groq.com | /openai/v1/chat/completions | experimental | 1.0.0 |
 | [MiniMax](llm/minimax/provider.json) | chat-v1 | api.minimax.io | /v1/chat/completions | maintained | 1.0.0 |
 | [Mistral AI](llm/mistral/provider.json) | chat-v1 | api.mistral.ai | /v1/chat/completions | experimental | 1.0.0 |
+| [Moonshot AI](llm/moonshot/provider.json) | chat-v1 | api.moonshot.ai | /v1/chat/completions | experimental | 1.0.0 |
 | [NOWPayments](payments/nowpayments/provider.json) | nowpayments-invoice-v1 | api.nowpayments.io | /v1/invoice | maintained | 1.0.0 |
 | [OneCapital](payments/onecapital/provider.json) | onecapital-order-v1 | api.1capital.capital | /v1/orders | maintained | 1.0.0 |
 | [OpenAI](llm/openai/provider.json) | chat-v1 | api.openai.com | /v1/chat/completions | maintained | 1.0.0 |
