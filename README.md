@@ -18,6 +18,7 @@
   <a href="https://github.com/anshin000/gatebykey-providers/actions/workflows/check.yml"><img alt="Catalog checks" src="https://github.com/anshin000/gatebykey-providers/actions/workflows/check.yml/badge.svg?branch=main"></a> &nbsp;
   <a href="https://github.com/anshin000/gatebykey-providers/releases">Releases</a> ·
   <a href="LICENSE">Apache 2.0</a> ·
+  <a href="https://github.com/anshin000/gatebykey-vds/blob/main/FAQ.md">Q&amp;A</a> · <a href="https://github.com/anshin000/gatebykey-vds/blob/main/FAQ.ru.md">Вопросы и ответы</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="https://gatebykey.com/">GateByKey.com</a>
 </p>
@@ -25,6 +26,8 @@
 **GateByKey Providers** describes where an API request goes and which protocol it uses. **[GateByKey VDS](https://github.com/anshin000/gatebykey-vds)** runs on your server, checks each signed request against your rules and uses the matching provider key.
 
 **Which model should we support next?** [Suggest a model or provider](https://github.com/anshin000/gatebykey-providers/issues/new?template=llm.yml) by typing its name in the issue title. If someone has already [requested it](https://github.com/anshin000/gatebykey-providers/issues?q=is%3Aissue%20is%3Aopen%20label%3Allm), add a 👍 to their issue. No API docs or account with the provider required.
+
+**Can a provider see another provider’s key?** Read the [shared Q&A](https://github.com/anshin000/gatebykey-vds/blob/main/FAQ.md#providers), [ask a question](https://github.com/anshin000/gatebykey-vds/issues/new?template=question.yml) or [contribute an answer](https://github.com/anshin000/gatebykey-vds/blob/main/CONTRIBUTING.md#community-qa). Follow the [security policy](SECURITY.md) for private reports.
 
 ## Choose a provider
 

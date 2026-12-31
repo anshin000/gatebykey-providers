@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Ask a question or suggest an answer
+    url: https://github.com/anshin000/gatebykey-vds/issues/new?template=question.yml
+    about: Join the shared GateByKey Q&A. Use the private channel for suspected vulnerabilities.
   - name: GateByKey VDS connector
     url: https://github.com/anshin000/gatebykey-vds/issues/new?template=bug_report.md
     about: Report installer, local policy or connector bugs with synthetic data.

@@ -2,6 +2,10 @@
 
 Use synthetic examples. Never attach credentials, raw logs, live orders, screenshots of dashboards or production traffic.
 
+## Questions and answers
+
+We maintain one [community Q&A](https://github.com/anshin000/gatebykey-vds/blob/main/FAQ.md) across both projects. [Ask a general question](https://github.com/anshin000/gatebykey-vds/issues/new?template=question.yml) or suggest an answer in [English](https://github.com/anshin000/gatebykey-vds/edit/main/FAQ.md) or [Russian](https://github.com/anshin000/gatebykey-vds/edit/main/FAQ.ru.md). Reference the relevant record, policy or test. For a suspected vulnerability follow [SECURITY.md](SECURITY.md) privately.
+
 ## Suggest any model or provider
 
 [Open an LLM request](https://github.com/anshin000/gatebykey-providers/issues/new?template=llm.yml) and put the name in the issue title. A specific model, a provider or both are welcome. All other details are optional. If you see a match in [open requests](https://github.com/anshin000/gatebykey-providers/issues?q=is%3Aissue%20is%3Aopen%20label%3Allm), add a 👍 or a comment about your use case.
