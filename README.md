@@ -31,9 +31,12 @@
 
 ## Choose a provider
 
+**Connecting an application?** [Choose a setup](https://gatebykey.com/quickstart/#connection-paths) before picking a record. Automatic **Free** and **Connect** setup supports Python text chat with one fixed OpenAI model. **Cloud Free** simulates replies without contacting a provider. For **Private**, check the [profiles bundled with VDS v0.3.0-rc.2](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.2/docs/providers.md) and the [support table](https://gatebykey.com/integrations/#provider-matrix). Adding a record here does not install a VDS adapter or authorize a request.
+
 | Operation | Open the JSON record | Where it runs |
 | --- | --- | --- |
-| LLM chat | [OpenAI](llm/openai/provider.json) · [MiniMax](llm/minimax/provider.json) · [ArliAI](llm/arliai/provider.json) · [DeepSeek](llm/deepseek/provider.json) · [Z.ai](llm/zai/provider.json) | API Gate or your VDS |
+| LLM chat | [OpenAI](llm/openai/provider.json) · [MiniMax](llm/minimax/provider.json) · [Z.ai Coding](llm/zai/provider.json) | API Gate or your VDS |
+| LLM chat · experimental | [ArliAI](llm/arliai/provider.json) · [DeepSeek](llm/deepseek/provider.json) | API Gate or your VDS |
 | Checkout links | [Stripe](payments/stripe/provider.json) · [BetaTransfer](payments/betatransfer/provider.json) | Payment Gate or your VDS |
 | Orders and invoices | [OneCapital](payments/onecapital/provider.json) · [NOWPayments](payments/nowpayments/provider.json) | Payment Gate only |
 
