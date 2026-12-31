@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "anthropic",
+  "name": "Anthropic Claude",
+  "version": "1.0.0",
+  "status": "experimental",
+  "protocol": "anthropic-messages-v1",
+  "host": "api.anthropic.com",
+  "path": "/v1/messages"
+}

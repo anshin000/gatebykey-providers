@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "groq",
+  "name": "Groq",
+  "version": "1.0.0",
+  "status": "experimental",
+  "protocol": "chat-v1",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions"
+}
