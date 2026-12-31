@@ -31,14 +31,14 @@
 
 ## Choose a provider
 
-**Connecting an application?** [Choose a setup](https://gatebykey.com/quickstart/#connection-paths) before picking a record. Automatic **Free** and **Connect** setup supports Python text chat with one fixed OpenAI model. **Cloud Free** simulates replies without contacting a provider. For **Private**, check the [profiles bundled with VDS v0.3.0-rc.2](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.2/docs/providers.md) and the [support table](https://gatebykey.com/integrations/#provider-matrix). Adding a record here does not install a VDS adapter or authorize a request.
+**Connecting an application?** [Choose a setup](https://gatebykey.com/quickstart/#connection-paths) before picking a record. Automatic **Free** and **Connect** setup supports Python text chat with one fixed OpenAI model. **[Cloud Free](https://github.com/anshin000/gatebykey-vds/blob/main/INTEGRATIONS.md)** supports these nine providers using your own credentials. [OpenAI WIF](https://github.com/anshin000/gatebykey-vds/blob/main/WIF.md) and a [simulator](https://github.com/anshin000/gatebykey-vds/blob/main/CLOUD.md) are separate options. For **Private**, check the [profiles bundled with VDS v0.3.0-rc.2](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.2/docs/providers.md) and the [support table](https://gatebykey.com/integrations/#provider-matrix). Adding a record here does not install a VDS adapter or authorize a request.
 
 | Operation | Open the JSON record | Where it runs |
 | --- | --- | --- |
-| LLM chat | [OpenAI](llm/openai/provider.json) · [MiniMax](llm/minimax/provider.json) · [Z.ai Coding](llm/zai/provider.json) | API Gate or your VDS |
-| LLM chat · experimental | [ArliAI](llm/arliai/provider.json) · [DeepSeek](llm/deepseek/provider.json) | API Gate or your VDS |
-| Checkout links | [Stripe](payments/stripe/provider.json) · [BetaTransfer](payments/betatransfer/provider.json) | Payment Gate or your VDS |
-| Orders and invoices | [OneCapital](payments/onecapital/provider.json) · [NOWPayments](payments/nowpayments/provider.json) | Payment Gate only |
+| LLM chat | [OpenAI](llm/openai/provider.json) · [MiniMax](llm/minimax/provider.json) · [Z.ai Coding](llm/zai/provider.json) | Cloud Free, API Gate or your VDS |
+| LLM chat · experimental | [ArliAI](llm/arliai/provider.json) · [DeepSeek](llm/deepseek/provider.json) | Cloud Free, API Gate or your VDS |
+| Checkout links | [Stripe](payments/stripe/provider.json) · [BetaTransfer](payments/betatransfer/provider.json) | Cloud Free, Payment Gate or your VDS |
+| Orders and invoices | [OneCapital](payments/onecapital/provider.json) · [NOWPayments](payments/nowpayments/provider.json) | Cloud Free or Payment Gate |
 
 For the exact hosts, paths and maintenance status, see the [full catalog](CATALOG.md). Chat profiles cover text messages. Z.ai uses the coding endpoint. BetaTransfer requires merchant-approved destinations.
 
@@ -57,6 +57,8 @@ A merged record grants no access. Each connector release includes a reviewed sna
 
 | Mode | Who holds the provider credential? | What passes through GateByKey? |
 | --- | --- | --- |
+| Cloud Free | Cloud stores a client-encrypted key in OpenBao | An authorized Cloud worker can decrypt the credential and read the payload. Your provider bills you. |
+| Cloud Free with OpenAI WIF | Dedicated customer project and short-lived access tokens | The worker processes chat requests and replies. |
 | Standard chat or payment | The gateway’s secret store | API Gate processes chat content. Payment Gate processes the order. |
 | Sealed chat | Your VDS | The relay sees routing metadata and encrypted messages. The VDS and model provider process the prompt. |
 | Signed checkout | Your VDS | The relay sees order fields and the checkout link. Confirm settlement separately. |
