@@ -82,6 +82,35 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 catalog.validate(json.dumps(dict(record, **change)))
 
+    def test_duplicate_provider_names_and_hosts(self):
+        alpha = dict(self.base, id="alpha", name="Alpha", host="alpha.example.org",
+                     status="experimental")
+        beta = dict(self.base, id="beta", name="Beta", host="beta.example.org",
+                    status="experimental")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for family in ("llm", "payments", "media"):
+                copytree(catalog.ROOT / family, root / family)
+
+            for record in (alpha, beta):
+                folder = root / "llm" / record["id"]
+                folder.mkdir()
+                (folder / "provider.json").write_text(json.dumps(record), encoding="ascii")
+                self.assertEqual(catalog.validate(json.dumps(record)), record)
+
+            records = catalog.collect(root)
+            self.assertIn(alpha, records)
+            self.assertIn(beta, records)
+
+            beta_path = root / "llm/beta/provider.json"
+            for change in ({"name": "aLPHA"}, {"host": alpha["host"]}):
+                with self.subTest(change=change):
+                    duplicate = dict(beta, **change)
+                    self.assertEqual(catalog.validate(json.dumps(duplicate)), duplicate)
+                    beta_path.write_text(json.dumps(duplicate), encoding="ascii")
+                    with self.assertRaises(ValueError):
+                        catalog.collect(root)
+
     def test_explicit_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
