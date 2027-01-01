@@ -63,6 +63,22 @@ class CatalogTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     catalog.validate(json.dumps({**record, key: value}))
 
+    def test_nowpayments_and_onecapital_destinations_are_fixed(self):
+        entries = {
+            "nowpayments": ("api.nowpayments.io", "/v1/invoice", "nowpayments-invoice-v1"),
+            "onecapital": ("api.1capital.capital", "/v1/orders", "onecapital-order-v1"),
+        }
+        fields = ("host", "path", "protocol")
+        for name, other in (("nowpayments", "onecapital"), ("onecapital", "nowpayments")):
+            raw = (catalog.ROOT / "payments" / name / "provider.json").read_text()
+            record = json.loads(raw)
+            with self.subTest(provider=name, change="original"):
+                self.assertEqual(catalog.validate(raw), record)
+                self.assertEqual(tuple(record[field] for field in fields), entries[name])
+            for field, value in zip(fields, entries[other]):
+                with self.subTest(provider=name, field=field), self.assertRaises(ValueError):
+                    catalog.validate(json.dumps(dict(record, **{field: value})))
+
     def test_generation_set_is_closed(self):
         record = json.loads((catalog.ROOT / "media/contentgenerator/provider.json").read_text())
         self.assertEqual(catalog.validate(json.dumps(record)), record)
