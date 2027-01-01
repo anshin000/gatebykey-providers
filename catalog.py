@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SCHEMA = json.loads((ROOT / "schema.json").read_text("ascii"))
 PINNED = {
+    "arka": ("api.builditomi.com", "/v1/chat/completions"),
     "gemini": ("generativelanguage.googleapis.com", "/v1beta/openai/chat/completions"),
     "groq": ("api.groq.com", "/openai/v1/chat/completions"),
     "minimax": ("api.minimax.io", "/v1/chat/completions"),

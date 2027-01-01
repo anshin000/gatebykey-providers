@@ -1,4 +1,4 @@
-# Provider catalog 0.1.0-rc.4
+# Provider catalog 0.1.0-rc.5
 
 All destinations use HTTPS. The media record lists the allowed methods and paths. Hosts marked *owner* must be confirmed locally.
 Check the runtime support matrix for each mode. Status describes maintenance, not a live transaction or an endorsement.
@@ -6,6 +6,7 @@ Check the runtime support matrix for each mode. Status describes maintenance, no
 | Provider | Protocol | Host | Path | Status | Version |
 | --- | --- | --- | --- | --- | --- |
 | [Anthropic Claude](llm/anthropic/provider.json) | anthropic-messages-v1 | api.anthropic.com | /v1/messages | experimental | 1.0.0 |
+| [BuildItOmi Arka](llm/arka/provider.json) | chat-v1 | api.builditomi.com | /v1/chat/completions | experimental | 1.0.0 |
 | [ArliAI](llm/arliai/provider.json) | chat-v1 | api.arliai.com | /v1/chat/completions | experimental | 1.0.0 |
 | [BetaTransfer](payments/betatransfer/provider.json) | betatransfer-checkout-v1 | *owner* | /api/payment | maintained | 1.0.0 |
 | [ContentGenerator](media/contentgenerator/provider.json) | generation-v1 | contentgenerator.aigirlfactory.com | /api/gf/generation-api/v1 | experimental | 1.0.0 |
