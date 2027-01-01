@@ -24,16 +24,16 @@ External signatures are raw 64-byte Ed25519 signatures over the ASCII domain `Ga
 
 [GateByKey VDS](https://github.com/anshin000/gatebykey-vds) includes a reviewed copy of `catalog.json` in [provider_data.py](https://github.com/anshin000/gatebykey-vds/blob/main/gate_connector/provider_data.py). The connector reads that copy locally. Updating this repository leaves existing nodes and grants unchanged.
 
-To reproduce the **Providers 0.1.0-rc.2 / VDS 0.3.0-rc.2** comparison, use a fresh working directory on a development machine. Review both tagged sources before running them. After cloning, the check uses Python 3.11+ and works offline.
+To reproduce the **Providers 0.1.0-rc.4 / VDS 0.3.0-rc.3** comparison, use a fresh working directory on a development machine. Review both tagged sources before running them. After cloning, the check uses Python 3.11+ and works offline.
 
 ```sh
-git clone --branch v0.1.0-rc.2 --depth 1 https://github.com/anshin000/gatebykey-providers.git
-git clone --branch v0.3.0-rc.2 --depth 1 https://github.com/anshin000/gatebykey-vds.git
+git clone --branch v0.1.0-rc.4 --depth 1 https://github.com/anshin000/gatebykey-providers.git
+git clone --branch v0.3.0-rc.3 --depth 1 https://github.com/anshin000/gatebykey-vds.git
 python3 -IB gatebykey-vds/tools/pin_catalog.py gatebykey-providers/catalog.json \
-  --sha256 c4b359953753d71ea61cbcf8fa4679273ac9a03b21101e303dcb54fbe17bbcc2
+  --sha256 42018b3c1e47df5627b0a25251ac9a9a83d0f3f1d5f532f591368254e11719c5
 ```
 
-Look for `Checked catalog` followed by that digest. The [comparison tool](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.2/tools/pin_catalog.py) checks the schema and the exact embedded bytes. This command leaves the snapshot unchanged. Two different release pairs may legitimately differ.
+Look for `Checked catalog` followed by that digest. The [comparison tool](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.3/tools/pin_catalog.py) checks the schema and the exact embedded bytes. This command leaves the snapshot unchanged. Two different release pairs may legitimately differ.
 
 This example checks consistency. For deployment, obtain the expected digest independently and follow the [VDS verification guide](https://github.com/anshin000/gatebykey-vds/blob/main/OPERATIONS.md#verify-the-release). To configure an account, [create a local grant](https://github.com/anshin000/gatebykey-vds/blob/main/docs/providers.md#create-a-local-grant).
 
