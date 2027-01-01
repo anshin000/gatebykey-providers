@@ -26,6 +26,7 @@
 !/catalog.sha256
 !/docs/
 !/docs/architecture.md
+!/docs/llms.md
 !/docs/banner.jpg
 !/docs/catalog-to-vds.svg
 !/llm/

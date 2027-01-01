@@ -8,6 +8,27 @@ import catalog
 
 
 class CatalogTests(unittest.TestCase):
+    def test_llm_directory_covers_catalog_and_keeps_invites_out_of_runtime(self):
+        guide = (catalog.ROOT / "docs/llms.md").read_text("utf-8")
+        for path in (catalog.ROOT / "llm").glob("*/provider.json"):
+            self.assertIn(f"(../llm/{path.parent.name}/provider.json)", guide)
+        self.assertIn("Referral disclosure", guide)
+        for record in catalog.collect(catalog.ROOT):
+            self.assertNotIn("ref=", json.dumps(record))
+            self.assertNotIn("auth.builditomi.com", json.dumps(record))
+
+    def test_arka_destination_is_pinned_and_has_no_signup_parameters(self):
+        record = catalog.validate((catalog.ROOT / "llm/arka/provider.json").read_text("ascii"))
+        self.assertEqual((record["id"], record["status"], record["protocol"]),
+                         ("arka", "experimental", "chat-v1"))
+        self.assertEqual((record["host"], record["path"]),
+                         ("api.builditomi.com", "/v1/chat/completions"))
+        for change in ({"host": "other.example.org"}, {"host": "auth.builditomi.com"},
+                       {"path": "/chat/completions"}, {"path": record["path"] + "?ref=example"},
+                       {"id": "other"}, {"ref": "example"}, {"model": "unreviewed"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                catalog.validate(json.dumps(dict(record, **change)))
+
     def setUp(self):
         self.base = json.loads((catalog.ROOT / "llm/openai/provider.json").read_text())
 

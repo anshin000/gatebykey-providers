@@ -31,6 +31,8 @@
 
 ## Choose a provider
 
+**[LLM directory and signup links](docs/llms.md)** · Compare the available chat profiles and see which ones require a newer connector. The optional BuildItOmi referral benefits both the new user and the inviter.
+
 **Connecting an application?** [Choose a setup](https://gatebykey.com/quickstart/#connection-paths) before picking a record. Automatic **Free** and **Connect** setup supports Python text chat with one fixed OpenAI model. **[Cloud Free](https://github.com/anshin000/gatebykey-vds/blob/main/INTEGRATIONS.md)** supports ten chat profiles, four one-time checkout profiles and one experimental media profile using your own credentials. [OpenAI WIF](https://github.com/anshin000/gatebykey-vds/blob/main/WIF.md) and a [simulator](https://github.com/anshin000/gatebykey-vds/blob/main/CLOUD.md) are separate options. For **Private**, check the [profiles bundled with VDS v0.3.0-rc.3](https://github.com/anshin000/gatebykey-vds/blob/v0.3.0-rc.3/docs/providers.md) and the [support table](https://gatebykey.com/integrations/#provider-matrix). Adding a record here does not install a VDS adapter or authorize a request.
 
 | Operation | Open the JSON record | Where it runs |
@@ -38,6 +40,7 @@
 | Media generation · experimental | [ContentGenerator](media/contentgenerator/provider.json) | [Cloud Free and an owner-operated VDS exchange](docs/generation.md) |
 | LLM chat | [OpenAI](llm/openai/provider.json) · [MiniMax](llm/minimax/provider.json) · [Z.ai Coding](llm/zai/provider.json) | Cloud Free, API Gate or your VDS |
 | LLM chat · experimental | [ArliAI](llm/arliai/provider.json) · [DeepSeek](llm/deepseek/provider.json) | Cloud Free, API Gate or your VDS |
+| Arka 1.3 Max · experimental | [BuildItOmi](llm/arka/provider.json) · [API docs](https://arka.builditomi.com/docs) | API Gate and the updated Private connector. Requires a new grant. Outside the rc.3 bundle and current Cloud catalog. |
 | LLM chat · experimental | [Google Gemini](llm/gemini/provider.json) · [Groq](llm/groq/provider.json) · [Mistral AI](llm/mistral/provider.json) · [xAI Grok](llm/xai/provider.json) | Cloud Free or your VDS |
 | Native Messages · text | [Anthropic Claude](llm/anthropic/provider.json) | Cloud Free |
 | Checkout links | [Stripe](payments/stripe/provider.json) · [BetaTransfer](payments/betatransfer/provider.json) | Cloud Free, Payment Gate or your VDS |

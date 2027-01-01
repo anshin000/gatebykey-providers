@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "arka",
+  "name": "BuildItOmi Arka",
+  "version": "1.0.0",
+  "status": "experimental",
+  "protocol": "chat-v1",
+  "host": "api.builditomi.com",
+  "path": "/v1/chat/completions"
+}
